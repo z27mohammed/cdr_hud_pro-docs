@@ -1,6 +1,6 @@
 # HUD Pro: FiveM HUD script your players can rearrange (Qbox, QBCore, ESX)
 
-> **This is the documentation of HUD Pro 1.0.0, a paid script. The script itself is not in this repository.**
+> **This is the documentation of HUD Pro 1.1.0, a paid script. The script itself is not in this repository.**
 
 **[▶ Drive, fly and sail with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**, nothing to install, no account.
 
@@ -13,10 +13,10 @@
 Our free HUD: [cdr_hud](https://github.com/z27mohammed/cdr_hud) (MIT)
 
 A HUD your players can rearrange inside the game, and that you, the server owner, can set a default for and lock.
-Version 1.0.0. Made by Cedar Scripts. Support: https://discord.gg/N7MJxzhPAS
+Version 1.1.0. Made by Cedar Scripts. Support: https://discord.gg/N7MJxzhPAS
 
 - Frameworks: Qbox, QBCore, ESX (detected automatically), or none
-- Languages: English, Italiano, العربية (complete right-to-left layout)
+- Languages: English, Italiano, العربية (complete right-to-left layout), Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS).
 - Needs: [ox_lib](https://github.com/overextended/ox_lib). A database is optional
 
 ## What is in it
@@ -43,7 +43,7 @@ Version 1.0.0. Made by Cedar Scripts. Support: https://discord.gg/N7MJxzhPAS
    add_ace group.admin cdr_hud_pro.admin allow
    ```
    The last line decides who may publish the server layout.
-3. Set the language if you have not yet: `setr ox:locale "en"` (or `it`, `ar`).
+3. Set the language if you have not yet: `setr ox:locale "en"` (or `it`, `ar`, `de`, `fr`, `es`, `pt-br`, `tr`, `pl`, `nl`).
 4. Remove other HUDs from `server.cfg` (for example qb-hud, qbx_hud, esx_hud, and our free `cdr_hud`). qb-hud and qbx_hud do more than draw a HUD, see "What changes when you remove qb-hud or qbx_hud".
 5. **Seatbelt:** nothing to do on a normal server. If `qbx_seatbelt` or `qb-smallresources` runs, they keep the belt and HUD Pro only shows it. If another script of yours handles belts, add its name to `Config.Seatbelt.scripts`. Never let two scripts handle the belt on the same key: players can get locked in their car.
 6. Join and type `/hud`.
@@ -194,7 +194,13 @@ RegisterNUICallback('menuClosed', function(_, cb) exports.cdr_hud_pro:show() cb(
 
 ## Tested
 
-Static checks of every native call against the native reference, logic tests, the interface in three languages and five screen formats, and resource start plus a server self-test on FXServer with Qbox, QBCore and ESX.
+Static checks of every native call against the native reference, logic tests, the interface in ten languages and five screen formats, and resource start plus a server self-test on FXServer with Qbox, QBCore and ESX.
+
+## FiveM for GTAV Enhanced
+
+The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet.
+
+Moving a server from Legacy? Run Cfx's kvdb-migrator, or layouts saved with this script are gone.
 
 ## Quick check after installing
 
@@ -214,6 +220,14 @@ If something looks wrong, tell us on Discord with your game build and screen res
 The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_hud_pro` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
 
 ## Changelog
+### 1.1.0 (2026-12-28)
+- Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS).
+- Amounts and distances are written the way the language does it: 1.250 and 1,5 m in German, 1 250 in French and Polish.
+- Aircraft and boat instruments show Turkish and Polish words in Overpass, because B612 Mono does not have all their letters.
+- Fixed: a long word for fuel pushed the odometer out of the number plate speedometer (Italian too), and messages with two lines were cut in the editor.
+- The licence check asks again when an answer gets lost.
+- Old config files keep working.
+
 ### 1.0.0
 - First release.
 
