@@ -1,6 +1,6 @@
 # HUD Pro: FiveM HUD script your players can rearrange (Qbox, QBCore, ESX)
 
-> **This is the documentation of HUD Pro 1.1.0, a paid script. The script itself is not in this repository.**
+> **This is the documentation of HUD Pro 1.1.1, a paid script. The script itself is not in this repository.**
 
 **[▶ Drive, fly and sail with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**, nothing to install, no account.
 
@@ -13,7 +13,7 @@
 Our free HUD: [cdr_hud](https://github.com/z27mohammed/cdr_hud) (MIT)
 
 A HUD your players can rearrange inside the game, and that you, the server owner, can set a default for and lock.
-Version 1.1.0. Made by Cedar Scripts. Support: https://discord.gg/N7MJxzhPAS
+Version 1.1.1. Made by Cedar Scripts. Support: https://discord.gg/N7MJxzhPAS
 
 - Frameworks: Qbox, QBCore, ESX (detected automatically), or none
 - Languages: English, Italiano, العربية (complete right-to-left layout), Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS).
@@ -217,9 +217,12 @@ The other minimap shapes are experimental and off by default.
 If something looks wrong, tell us on Discord with your game build and screen resolution: https://discord.gg/N7MJxzhPAS
 
 ## Licence key
-The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_hud_pro` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
+The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_hud_pro` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. The script reads the current address of our licence server from a small file on GitHub (`raw.githubusercontent.com`, or `z27mohammed.github.io` if that fails), so GitHub sees the IP address of your game server, but never your key. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
 
 ## Changelog
+### 1.1.1 (2026-12-30)
+- The licence check finds our server also after it has moved. Please update before 13 January 2027: older versions cannot confirm a key after that. Nothing else has changed, your key and your `config.lua` stay the same.
+
 ### 1.1.0 (2026-12-28)
 - Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS).
 - Amounts and distances are written the way the language does it: 1.250 and 1,5 m in German, 1 250 in French and Polish.
