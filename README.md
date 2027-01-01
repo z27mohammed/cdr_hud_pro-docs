@@ -10,6 +10,8 @@
 
 **Get it:** [HUD Pro in our shop](https://cedarscripts.gumroad.com/l/cdr-hud-pro), €19.99, one key per server, updates included. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
 
+**[Watch the film on YouTube](https://youtu.be/Qk31o7mzP0w)**: the real interface on 3D renders.
+
 Our free HUD: [cdr_hud](https://github.com/z27mohammed/cdr_hud) (MIT)
 
 A HUD your players can rearrange inside the game, and that you, the server owner, can set a default for and lock.
